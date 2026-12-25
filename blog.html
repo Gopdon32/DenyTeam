@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Блог — Denys Salamakhin | DenyTeam</title>
+    <meta
+      name="description"
+      content="Статті про frontend-розробку, дизайн інтерфейсів і професійні висновки. Блог Denys (DenyTeam)."
+    />
+    <meta name="author" content="Denys Salamakhin" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://gopdon32.github.io/DenyTeam/blog.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DenyTeam" />
+    <meta property="og:title" content="Блог — Denys Salamakhin | DenyTeam" />
+    <meta
+      property="og:description"
+      content="Статті про frontend-розробку, дизайн інтерфейсів і професійні висновки."
+    />
+    <meta
+      property="og:url"
+      content="https://gopdon32.github.io/DenyTeam/blog.html"
+    />
+    <meta
+      property="og:image"
+      content="https://gopdon32.github.io/DenyTeam/assets/images/blog-intro.webp"
+    />
+    <meta property="og:locale" content="uk_UA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="shortcut icon"
+      href="assets/images/favicon-32x32.png"
+      type="image/x-icon"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/blog.css" />
+  </head>
+  <body class="blog-page">
+    <div id="progress-bar"></div>
+
+    <header>
+      <div class="container header-flex">
+        <a class="logo" href="index.html">DENY<b>TEAM</b></a>
+
+        <nav class="user-switcher blog-nav" aria-label="Main navigation">
+          <a href="index.html" class="user-link" data-i18n="nav_portfolio"
+            >Портфоліо</a
+          >
+          <a href="blog.html" class="user-link active" data-i18n="nav_blog"
+            >Блог</a
+          >
+          <a href="index.html?user=games" class="user-link" data-i18n="nav_games"
+            >Ігри</a
+          >
+        </nav>
+
+        <div class="header-actions">
+          <a class="blog-new-btn" href="#/new">
+            <i class="fa-solid fa-plus"></i>
+            <span data-i18n="new_post">Новий пост</span>
+          </a>
+          <button id="lang-switch" class="lang-btn" type="button">UA</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container blog-main">
+      <!-- ===== Список постів ===== -->
+      <section id="view-list" class="blog-view">
+        <div class="blog-hero">
+          <h1 data-i18n="blog_title">Блог</h1>
+          <p data-i18n="blog_subtitle">
+            Статті про фронтенд-розробку, дизайн інтерфейсів і професійні
+            висновки.
+          </p>
+        </div>
+
+        <div class="search-wrapper blog-search">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            id="blog-search"
+            class="search-input"
+            data-i18n-placeholder="search_placeholder"
+            placeholder="Пошук статей..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div id="blog-tags" class="blog-tagbar" aria-label="Tags"></div>
+
+        <div id="blog-grid" class="grid blog-grid" aria-live="polite"></div>
+        <p id="blog-empty" class="blog-empty" hidden></p>
+      </section>
+
+      <!-- ===== Читання поста ===== -->
+      <section id="view-post" class="blog-view" hidden>
+        <div class="blog-reader-actions">
+          <a class="blog-back" href="#/">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span data-i18n="back_to_list">До списку статей</span>
+          </a>
+          <div class="blog-reader-tools">
+            <button id="post-share" class="blog-tool-btn" type="button">
+              <i class="fa-solid fa-link"></i>
+              <span data-i18n="copy_link">Копіювати посилання</span>
+            </button>
+            <a id="post-edit" class="blog-tool-btn" href="#/new">
+              <i class="fa-solid fa-pen"></i>
+              <span data-i18n="edit_post">Редагувати</span>
+            </a>
+          </div>
+        </div>
+
+        <article class="blog-article">
+          <img id="post-cover" class="blog-article-cover" alt="" hidden />
+          <div class="blog-article-meta">
+            <span id="post-date"></span>
+            <span id="post-tags" class="tags"></span>
+          </div>
+          <h1 id="post-title"></h1>
+          <p id="post-desc" class="blog-article-desc"></p>
+          <div id="post-body" class="markdown-content blog-article-body"></div>
+        </article>
+      </section>
+
+      <!-- ===== Форма публікації ===== -->
+      <section id="view-editor" class="blog-view" hidden>
+        <div class="blog-reader-actions">
+          <a class="blog-back" href="#/">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span data-i18n="back_to_list">До списку статей</span>
+          </a>
+          <span id="draft-status" class="blog-draft-status"></span>
+        </div>
+
+        <h1 id="editor-title" class="blog-editor-title">Новий пост</h1>
+        <p class="blog-editor-hint" data-i18n="editor_hint">
+          Пост комітиться прямо в репозиторій GitHub
+          (content/blog/&lt;slug&gt;.md). Після коміту GitHub Actions сам
+          оновить індекс блогу, і стаття з'явиться на сайті за хвилину-дві.
+        </p>
+
+        <form id="post-form" class="blog-form" novalidate>
+          <div class="blog-form-main">
+            <fieldset class="blog-fieldset">
+              <legend data-i18n="access_legend">Доступ до GitHub</legend>
+
+              <label class="blog-label" for="f-token">
+                <span data-i18n="token_label"
+                  >Fine-grained token (Contents: Read and write, тільки
+                  репозиторій DenyTeam)</span
+                >
+              </label>
+              <div class="blog-token-row">
+                <input
+                  type="password"
+                  id="f-token"
+                  class="blog-input"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="github_pat_..."
+                />
+                <button
+                  type="button"
+                  id="token-check"
+                  class="blog-btn blog-btn-ghost"
+                  data-i18n="token_check"
+                >
+                  Перевірити доступ
+                </button>
+              </div>
+              <label class="blog-checkbox">
+                <input type="checkbox" id="f-remember-token" />
+                <span data-i18n="token_remember"
+                  >Запам'ятати токен у цьому браузері (localStorage)</span
+                >
+              </label>
+              <p id="token-status" class="blog-field-status" role="status"></p>
+
+              <details class="blog-help">
+                <summary data-i18n="token_help_title">
+                  Як створити токен?
+                </summary>
+                <ol>
+                  <li data-i18n="token_help_1">
+                    GitHub → Settings → Developer settings → Fine-grained
+                    tokens → Generate new token.
+                  </li>
+                  <li data-i18n="token_help_2">
+                    Repository access: Only select repositories →
+                    Gopdon32/DenyTeam.
+                  </li>
+                  <li data-i18n="token_help_3">
+                    Permissions → Repository permissions → Contents: Read and
+                    write. Більше нічого не треба.
+                  </li>
+                  <li data-i18n="token_help_4">
+                    Токен надсилається тільки на api.github.com і ніде не
+                    зберігається на сайті.
+                  </li>
+                </ol>
+                <a
+                  href="https://github.com/settings/personal-access-tokens/new"
+                  target="_blank"
+                  rel="noopener"
+                  data-i18n="token_help_link"
+                  >Відкрити створення токена на GitHub</a
+                >
+              </details>
+            </fieldset>
+
+            <fieldset class="blog-fieldset">
+              <legend data-i18n="post_legend">Стаття</legend>
+
+              <label class="blog-label" for="f-title">
+                <span data-i18n="title_label">Заголовок</span> *
+              </label>
+              <input
+                type="text"
+                id="f-title"
+                class="blog-input"
+                maxlength="160"
+                required
+              />
+
+              <div class="blog-form-grid">
+                <div>
+                  <label class="blog-label" for="f-slug">
+                    Slug (URL) *
+                  </label>
+                  <input
+                    type="text"
+                    id="f-slug"
+                    class="blog-input"
+                    pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                    spellcheck="false"
+                    required
+                  />
+                  <p
+                    id="slug-status"
+                    class="blog-field-status"
+                    role="status"
+                  ></p>
+                </div>
+                <div>
+                  <label class="blog-label" for="f-date">
+                    <span data-i18n="date_label">Дата</span>
+                  </label>
+                  <input type="date" id="f-date" class="blog-input" />
+                </div>
+              </div>
+
+              <label class="blog-label" for="f-tags">
+                <span data-i18n="tags_label">Теги (через кому)</span>
+              </label>
+              <input
+                type="text"
+                id="f-tags"
+                class="blog-input"
+                placeholder="Frontend, JavaScript, UI/UX"
+              />
+
+              <label class="blog-label" for="f-image">
+                <span data-i18n="cover_label"
+                  >Обкладинка: URL або шлях у репозиторії</span
+                >
+              </label>
+              <div class="blog-cover-row">
+                <input
+                  type="text"
+                  id="f-image"
+                  class="blog-input"
+                  placeholder="assets/images/blog-intro.webp"
+                  spellcheck="false"
+                />
+                <label class="blog-btn blog-btn-ghost blog-upload-btn">
+                  <i class="fa-solid fa-upload"></i>
+                  <span data-i18n="cover_upload">Завантажити файл</span>
+                  <input
+                    type="file"
+                    id="f-image-file"
+                    accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
+                    hidden
+                  />
+                </label>
+              </div>
+              <p class="blog-field-note" data-i18n="cover_note">
+                Файл закомітиться в assets/images/blog/ разом із постом.
+                Максимум 5 МБ.
+              </p>
+              <img id="cover-preview" class="blog-cover-preview" alt="" hidden />
+
+              <div class="blog-tabs" role="tablist" aria-label="Excerpt language">
+                <button
+                  type="button"
+                  class="blog-tab active"
+                  data-excerpt-tab="ua"
+                >
+                  Анонс UA
+                </button>
+                <button type="button" class="blog-tab" data-excerpt-tab="en">
+                  Excerpt EN
+                </button>
+                <button type="button" class="blog-tab" data-excerpt-tab="de">
+                  Auszug DE
+                </button>
+              </div>
+              <textarea
+                id="f-excerpt-ua"
+                class="blog-input blog-textarea-sm"
+                rows="2"
+                maxlength="300"
+                data-excerpt="ua"
+              ></textarea>
+              <textarea
+                id="f-excerpt-en"
+                class="blog-input blog-textarea-sm"
+                rows="2"
+                maxlength="300"
+                data-excerpt="en"
+                hidden
+              ></textarea>
+              <textarea
+                id="f-excerpt-de"
+                class="blog-input blog-textarea-sm"
+                rows="2"
+                maxlength="300"
+                data-excerpt="de"
+                hidden
+              ></textarea>
+
+              <label class="blog-checkbox">
+                <input type="checkbox" id="f-featured" />
+                <span data-i18n="featured_label"
+                  >Позначити як featured (бейдж NEW)</span
+                >
+              </label>
+            </fieldset>
+
+            <fieldset class="blog-fieldset">
+              <legend data-i18n="body_legend">Текст статті (Markdown)</legend>
+
+              <div class="blog-tabs" role="tablist" aria-label="Body language">
+                <button type="button" class="blog-tab active" data-body-tab="ua">
+                  Українська *
+                </button>
+                <button type="button" class="blog-tab" data-body-tab="en">
+                  English
+                </button>
+                <button type="button" class="blog-tab" data-body-tab="de">
+                  Deutsch
+                </button>
+              </div>
+
+              <div class="blog-toolbar" aria-label="Markdown toolbar">
+                <button type="button" data-md="bold" title="Bold">
+                  <i class="fa-solid fa-bold"></i>
+                </button>
+                <button type="button" data-md="italic" title="Italic">
+                  <i class="fa-solid fa-italic"></i>
+                </button>
+                <button type="button" data-md="h2" title="Heading">
+                  <i class="fa-solid fa-heading"></i>
+                </button>
+                <button type="button" data-md="link" title="Link">
+                  <i class="fa-solid fa-link"></i>
+                </button>
+                <button type="button" data-md="image" title="Image">
+                  <i class="fa-solid fa-image"></i>
+                </button>
+                <button type="button" data-md="list" title="List">
+                  <i class="fa-solid fa-list-ul"></i>
+                </button>
+                <button type="button" data-md="quote" title="Quote">
+                  <i class="fa-solid fa-quote-left"></i>
+                </button>
+                <button type="button" data-md="code" title="Code">
+                  <i class="fa-solid fa-code"></i>
+                </button>
+              </div>
+
+              <textarea
+                id="f-body-ua"
+                class="blog-input blog-body-input"
+                rows="18"
+                data-body="ua"
+                spellcheck="true"
+              ></textarea>
+              <textarea
+                id="f-body-en"
+                class="blog-input blog-body-input"
+                rows="18"
+                data-body="en"
+                spellcheck="true"
+                hidden
+              ></textarea>
+              <textarea
+                id="f-body-de"
+                class="blog-input blog-body-input"
+                rows="18"
+                data-body="de"
+                spellcheck="true"
+                hidden
+              ></textarea>
+
+              <p class="blog-field-note">
+                <span id="body-stats"></span>
+                <span data-i18n="body_note">
+                  EN/DE необов'язкові: якщо заповнені, у файл запишуться мовні
+                  блоки, і читач побачить текст своєю мовою.
+                </span>
+              </p>
+            </fieldset>
+
+            <div id="form-status" class="blog-form-status" role="status"></div>
+
+            <div class="blog-form-actions">
+              <button
+                type="submit"
+                id="publish-btn"
+                class="blog-btn blog-btn-primary"
+              >
+                <i class="fa-solid fa-paper-plane"></i>
+                <span data-i18n="publish">Опублікувати в GitHub</span>
+              </button>
+              <button
+                type="button"
+                id="delete-btn"
+                class="blog-btn blog-btn-danger"
+                hidden
+              >
+                <i class="fa-solid fa-trash"></i>
+                <span data-i18n="delete_post">Видалити пост</span>
+              </button>
+              <a class="blog-btn blog-btn-ghost" href="#/" data-i18n="cancel"
+                >Скасувати</a
+              >
+            </div>
+          </div>
+
+          <aside class="blog-preview-panel">
+            <div class="blog-preview-head">
+              <span data-i18n="preview">Попередній перегляд</span>
+              <span id="preview-lang" class="blog-preview-lang">UA</span>
+            </div>
+            <article class="blog-article blog-preview-article">
+              <img id="preview-cover" class="blog-article-cover" alt="" hidden />
+              <div class="blog-article-meta">
+                <span id="preview-date"></span>
+                <span id="preview-tags" class="tags"></span>
+              </div>
+              <h1 id="preview-title"></h1>
+              <p id="preview-desc" class="blog-article-desc"></p>
+              <div
+                id="preview-body"
+                class="markdown-content blog-article-body"
+              ></div>
+            </article>
+          </aside>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-logo">DENY<b>TEAM</b></div>
+        <p id="footer-text"></p>
+        <div class="copyright">&copy; 2026 DenyTeam</div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+    <script src="js/blog.js"></script>
+  </body>
+</html>
