@@ -130,6 +130,12 @@
       date_future:
         "Дата в майбутньому: запланованої публікації тут немає, пост з'явився б одразу. Постав сьогоднішню або ранішу дату.",
       slug_preview: "Адреса статті: blog.html#/post/{slug}",
+      lang_note: "UA обов'язкова, EN/DE — за бажанням",
+      advanced_settings: "Додатково",
+      advanced_note: "slug, дата, теги, обкладинка, анонс — усе необов'язкове",
+      excerpt_label: "Анонс (порожній — згенерується з тексту сам)",
+      body_placeholder: "Текст статті (Markdown)…",
+      hide_preview: "Сховати перегляд",
       error_prefix: "Помилка: ",
     },
     en: {
@@ -239,6 +245,12 @@
       date_future:
         "The date is in the future: there is no scheduled publishing here, the post would appear immediately. Use today or an earlier date.",
       slug_preview: "Article address: blog.html#/post/{slug}",
+      lang_note: "UA is required, EN/DE optional",
+      advanced_settings: "More options",
+      advanced_note: "slug, date, tags, cover, excerpt — all optional",
+      excerpt_label: "Excerpt (empty — generated from the text automatically)",
+      body_placeholder: "Article text (Markdown)…",
+      hide_preview: "Hide preview",
       error_prefix: "Error: ",
     },
     de: {
@@ -348,6 +360,12 @@
       date_future:
         "Das Datum liegt in der Zukunft: Geplante Veröffentlichung gibt es hier nicht, der Beitrag erschiene sofort. Heute oder ein früheres Datum verwenden.",
       slug_preview: "Artikeladresse: blog.html#/post/{slug}",
+      lang_note: "UA ist Pflicht, EN/DE optional",
+      advanced_settings: "Weitere Optionen",
+      advanced_note: "Slug, Datum, Tags, Cover, Auszug — alles optional",
+      excerpt_label: "Auszug (leer — wird automatisch aus dem Text generiert)",
+      body_placeholder: "Artikeltext (Markdown)…",
+      hide_preview: "Vorschau ausblenden",
       error_prefix: "Fehler: ",
     },
   };
@@ -796,8 +814,7 @@
   var currentSlug = null;
   var editorMode = "new"; // "new" | "edit"
   var slugTouched = false;
-  var activeBodyLang = "ua";
-  var activeExcerptLang = "ua";
+  var activeEditorLang = "ua";
   var pendingImage = null; // {file, ext, name}
   var auth = { token: "", login: "", verified: false };
   var authChecking = false;
@@ -1100,6 +1117,31 @@
 
   /* ----- Editor ----- */
 
+  function updateEditorLangButtons() {
+    document.querySelectorAll("[data-editor-lang]").forEach(function (btn) {
+      var code = btn.getAttribute("data-editor-lang");
+      var filled = $("f-body-" + code).value.trim().length > 0;
+      btn.classList.toggle("filled", filled);
+      btn.classList.toggle("active", code === activeEditorLang);
+      btn.setAttribute(
+        "aria-selected",
+        code === activeEditorLang ? "true" : "false",
+      );
+    });
+  }
+
+  function setEditorLang(code) {
+    activeEditorLang = code;
+    document.querySelectorAll("[data-body]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-body") !== code;
+    });
+    document.querySelectorAll("[data-excerpt]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-excerpt") !== code;
+    });
+    updateEditorLangButtons();
+    updatePreview();
+  }
+
   function collectForm() {
     return {
       title: $("f-title").value.trim(),
@@ -1140,6 +1182,7 @@
     formDirty = false;
     clearInvalid();
     updateCoverPreview();
+    updateEditorLangButtons();
     updatePreview();
   }
 
@@ -1160,6 +1203,15 @@
     setFieldStatus("slug-status", "", "");
     $("draft-status").textContent = "";
     $("discard-btn").hidden = mode !== "new";
+    $("preview-panel").hidden = true;
+    $("preview-toggle").setAttribute("aria-expanded", "false");
+    activeEditorLang = "ua";
+    document.querySelectorAll("[data-body]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-body") !== "ua";
+    });
+    document.querySelectorAll("[data-excerpt]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-excerpt") !== "ua";
+    });
     applyI18n();
   }
 
@@ -1384,13 +1436,16 @@
     clearTimeout(previewTimer);
     previewTimer = setTimeout(function () {
       var post = collectForm();
-      var previewLang = activeBodyLang;
+      var previewLang = activeEditorLang;
       var body =
         post.body[previewLang] && post.body[previewLang].trim()
           ? post.body[previewLang]
           : post.body.ua;
       var desc =
-        post.excerpt[previewLang] || post.excerpt.ua || post.excerpt.en || "";
+        post.excerpt[previewLang] ||
+        post.excerpt.ua ||
+        post.excerpt.en ||
+        excerptFromMarkdown(body);
       $("preview-lang").textContent = previewLang.toUpperCase();
       $("slug-preview").textContent = post.slug
         ? t("slug_preview", { slug: post.slug })
@@ -1406,7 +1461,7 @@
       $("preview-body").innerHTML = renderMarkdown(body);
       updateCoverPreview();
 
-      var text = post.body[activeBodyLang] || "";
+      var text = post.body[activeEditorLang] || "";
       var words = text.trim() ? text.trim().split(/\s+/).length : 0;
       $("body-stats").textContent =
         words + " " + t("words") + " · " + text.length + " " + t("chars") + ". ";
@@ -1443,7 +1498,7 @@
   }
 
   function insertMarkdown(kind) {
-    var textarea = $("f-body-" + activeBodyLang);
+    var textarea = $("f-body-" + activeEditorLang);
     var start = textarea.selectionStart;
     var end = textarea.selectionEnd;
     var selected = textarea.value.slice(start, end);
@@ -1537,6 +1592,17 @@
     }
     var token = auth.token;
     var post = collectForm();
+    // Title + text is enough: slug and excerpts fill themselves in.
+    if (!post.slug && post.title) {
+      post.slug = slugify(post.title);
+      $("f-slug").value = post.slug;
+    }
+    ["ua", "en", "de"].forEach(function (code) {
+      if (post.body[code].trim() && !post.excerpt[code]) {
+        post.excerpt[code] = excerptFromMarkdown(post.body[code]);
+        $("f-excerpt-" + code).value = post.excerpt[code];
+      }
+    });
     // Reflect normalized tags back into the field.
     $("f-tags").value = post.tags.join(", ");
 
@@ -1565,7 +1631,14 @@
           })
           .join("<br>"),
       );
-      if (firstInvalid) firstInvalid.focus();
+      if (firstInvalid) {
+        var advanced = document.querySelector(".blog-advanced");
+        if (advanced && advanced.contains(firstInvalid)) {
+          advanced.open = true;
+        }
+        if (firstInvalid.id === "f-body-ua") setEditorLang("ua");
+        firstInvalid.focus();
+      }
       return;
     }
 
@@ -1823,34 +1896,34 @@
     });
     document.querySelectorAll("[data-body]").forEach(function (el) {
       el.addEventListener("input", function () {
+        updateEditorLangButtons();
         updatePreview();
         saveDraft();
       });
     });
 
-    document.querySelectorAll("[data-excerpt-tab]").forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        activeExcerptLang = tab.getAttribute("data-excerpt-tab");
-        document.querySelectorAll("[data-excerpt-tab]").forEach(function (x) {
-          x.classList.toggle("active", x === tab);
-        });
-        document.querySelectorAll("[data-excerpt]").forEach(function (el) {
-          el.hidden = el.getAttribute("data-excerpt") !== activeExcerptLang;
-        });
+    document.querySelectorAll("[data-editor-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setEditorLang(btn.getAttribute("data-editor-lang"));
       });
     });
 
-    document.querySelectorAll("[data-body-tab]").forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        activeBodyLang = tab.getAttribute("data-body-tab");
-        document.querySelectorAll("[data-body-tab]").forEach(function (x) {
-          x.classList.toggle("active", x === tab);
-        });
-        document.querySelectorAll("[data-body]").forEach(function (el) {
-          el.hidden = el.getAttribute("data-body") !== activeBodyLang;
-        });
+    $("preview-toggle").addEventListener("click", function () {
+      var panel = $("preview-panel");
+      panel.hidden = !panel.hidden;
+      $("preview-toggle").setAttribute(
+        "aria-expanded",
+        panel.hidden ? "false" : "true",
+      );
+      $("preview-toggle-label").textContent = panel.hidden
+        ? t("preview")
+        : t("hide_preview");
+      if (!panel.hidden) {
         updatePreview();
-      });
+        if (panel.scrollIntoView) {
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
     });
 
     document.querySelectorAll("[data-md]").forEach(function (btn) {
@@ -1905,9 +1978,9 @@
 
     $("excerpt-generate").addEventListener("click", function () {
       var body =
-        $("f-body-" + activeExcerptLang).value.trim() ||
+        $("f-body-" + activeEditorLang).value.trim() ||
         $("f-body-ua").value;
-      $("f-excerpt-" + activeExcerptLang).value =
+      $("f-excerpt-" + activeEditorLang).value =
         excerptFromMarkdown(body);
       updatePreview();
       saveDraft();
