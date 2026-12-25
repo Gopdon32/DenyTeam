@@ -50,8 +50,7 @@
         "link": "https://duna-cx.cc/",
         "desc": {
           "ua": "Корпоративний сайт RSG-CX International: послуги, команда, проєкти та заявки трьома мовами, власна адмінпанель із ролями доступу.",
-          "en": "Corporate website for RSG-CX International: services, team, projects and enquiries in three languages, with a custom admin panel and role-based access.",
-          "de": "Unternehmenswebsite für RSG-CX International: Leistungen, Team, Projekte und Anfragen in drei Sprachen, mit eigenem Adminbereich und rollenbasiertem Zugriff."
+          "en": "Corporate website for RSG-CX International: services, team, projects and enquiries in three languages, with a custom admin panel and role-based access."
         },
         "date": "2026-12-25",
         "featured": true
@@ -67,7 +66,7 @@
         ],
         "category": "landing",
         "image": "assets/images/digitalbank-landing.webp",
-        "link": "https://gopdon32.github.io/DenyTeam/pages/gh-digitalbank-landing/",
+        "link": "https://gopdon32.github.io/gh-digitalbank-landing/",
         "desc": {
           "ua": "Сучасний лендинг для цифрового банку з презентацією мобільного додатка та переваг онлайн-банкінгу.",
           "en": "Modern digital bank landing page presenting a mobile app and online banking benefits."
@@ -86,7 +85,7 @@
         ],
         "category": "layout",
         "image": "assets/images/kunze-v3.webp",
-        "link": "https://gopdon32.github.io/DenyTeam/pages/gh-Kunze-v3/",
+        "link": "https://gopdon32.github.io/gh-Kunze-v3/",
         "desc": {
           "ua": "Вебсайт каталогу автомобілів з електромобілями, деталізацією моделей та зв'язком через месенджери.",
           "en": "Car catalog website featuring electric vehicles, model details, and messenger contacts."
