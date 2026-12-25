@@ -89,7 +89,7 @@
       slug_invalid: "Slug: тільки малі латинські літери, цифри й дефіси.",
       title_required: "Потрібен заголовок.",
       body_required: "Потрібен текст статті українською.",
-      image_too_big: "Обкладинка більша за 5 МБ — стисни її, будь ласка.",
+      image_too_big: "Фото більше за 5 МБ — стисни його, будь ласка.",
       image_selected: "Файл обкладинки: {name} ({size} КБ). Закомітиться разом із постом.",
       publishing: "Публікую...",
       uploading_cover: "Комічу обкладинку в GitHub...",
@@ -136,6 +136,10 @@
       excerpt_label: "Анонс (порожній — згенерується з тексту сам)",
       body_placeholder: "Текст статті (Markdown)…",
       hide_preview: "Сховати перегляд",
+      uploading_images: "Завантажую фото в репозиторій...",
+      inline_image_missing:
+        "У тексті є фото, файл якого не прикріплено (чернетка після перезавантаження). Встав це фото ще раз кнопкою з картинкою або Ctrl+V.",
+      image_inserted: "Фото вставлено в текст. Закомітиться разом із постом.",
       error_prefix: "Помилка: ",
     },
     en: {
@@ -204,7 +208,7 @@
       slug_invalid: "Slug: lowercase Latin letters, digits and hyphens only.",
       title_required: "A title is required.",
       body_required: "The Ukrainian article text is required.",
-      image_too_big: "The cover is larger than 5 MB — please compress it.",
+      image_too_big: "The photo is larger than 5 MB — please compress it.",
       image_selected: "Cover file: {name} ({size} KB). It will be committed with the post.",
       publishing: "Publishing...",
       uploading_cover: "Committing the cover to GitHub...",
@@ -251,6 +255,10 @@
       excerpt_label: "Excerpt (empty — generated from the text automatically)",
       body_placeholder: "Article text (Markdown)…",
       hide_preview: "Hide preview",
+      uploading_images: "Uploading photos to the repository...",
+      inline_image_missing:
+        "The text contains a photo whose file is not attached (draft after reload). Insert that photo again with the image button or Ctrl+V.",
+      image_inserted: "Photo inserted into the text. It will be committed with the post.",
       error_prefix: "Error: ",
     },
     de: {
@@ -319,7 +327,7 @@
       slug_invalid: "Slug: nur Kleinbuchstaben, Ziffern und Bindestriche.",
       title_required: "Ein Titel ist erforderlich.",
       body_required: "Der ukrainische Artikeltext ist erforderlich.",
-      image_too_big: "Das Cover ist größer als 5 MB — bitte komprimieren.",
+      image_too_big: "Das Foto ist größer als 5 MB — bitte komprimieren.",
       image_selected: "Cover-Datei: {name} ({size} KB). Wird mit dem Beitrag committet.",
       publishing: "Veröffentliche...",
       uploading_cover: "Committe das Cover auf GitHub...",
@@ -366,6 +374,10 @@
       excerpt_label: "Auszug (leer — wird automatisch aus dem Text generiert)",
       body_placeholder: "Artikeltext (Markdown)…",
       hide_preview: "Vorschau ausblenden",
+      uploading_images: "Fotos werden ins Repository hochgeladen...",
+      inline_image_missing:
+        "Im Text ist ein Foto, dessen Datei nicht angehängt ist (Entwurf nach Neuladen). Füge es erneut über die Bild-Schaltfläche oder Strg+V ein.",
+      image_inserted: "Foto in den Text eingefügt. Es wird mit dem Beitrag committet.",
       error_prefix: "Fehler: ",
     },
   };
@@ -702,10 +714,26 @@
    * imageFile (optional): {ext, base64} — committed before the post.
    * onStep(stepName) is called with "cover" / "post" for progress UI.
    */
-  function publishPost(fetchImpl, token, post, imageFile, onStep) {
+  function publishPost(fetchImpl, token, post, imageFile, onStep, inlineImages) {
     var postPath = "content/blog/" + post.slug + ".md";
     var imagePath = null;
     var chain = Promise.resolve();
+
+    (inlineImages || []).forEach(function (inline) {
+      chain = chain.then(function () {
+        if (onStep) onStep("inline");
+        return getFileSha(fetchImpl, token, inline.path).then(function (sha) {
+          return putFile(
+            fetchImpl,
+            token,
+            inline.path,
+            inline.base64,
+            "blog: photo for " + post.slug,
+            sha,
+          );
+        });
+      });
+    });
 
     if (imageFile) {
       imagePath =
@@ -816,6 +844,7 @@
   var slugTouched = false;
   var activeEditorLang = "ua";
   var pendingImage = null; // {file, ext, name}
+  var pendingInlineImages = []; // {path, file, ext, name, objectUrl}
   var auth = { token: "", login: "", verified: false };
   var authChecking = false;
   var pendingRoute = null;
@@ -915,7 +944,15 @@
 
   function renderMarkdown(md) {
     if (window.marked && window.DOMPurify) {
-      return window.DOMPurify.sanitize(window.marked.parse(md || ""));
+      var html = window.DOMPurify.sanitize(window.marked.parse(md || ""));
+      // Project site lives under /DenyTeam/: absolute /assets would 404.
+      html = html.replace(/src="\/assets\//g, 'src="assets/');
+      pendingInlineImages.forEach(function (inline) {
+        html = html.split('src="' + inline.path + '"').join(
+          'src="' + inline.objectUrl + '"',
+        );
+      });
+      return html;
     }
     return String(md || "")
       .split(/\n{2,}/)
@@ -1178,6 +1215,12 @@
     $("f-body-de").value = (post.body && post.body.de) || "";
     $("f-featured").checked = Boolean(post.featured);
     pendingImage = null;
+    pendingInlineImages.forEach(function (inline) {
+      if (inline.objectUrl && URL.revokeObjectURL) {
+        URL.revokeObjectURL(inline.objectUrl);
+      }
+    });
+    pendingInlineImages = [];
     $("f-image-file").value = "";
     formDirty = false;
     clearInvalid();
@@ -1504,18 +1547,22 @@
     var selected = textarea.value.slice(start, end);
     var replacement;
     var cursorOffset;
+    var selectLength = 0;
     switch (kind) {
       case "bold":
         replacement = "**" + (selected || "text") + "**";
         cursorOffset = selected ? replacement.length : 2;
+        selectLength = selected ? 0 : 4;
         break;
       case "italic":
         replacement = "*" + (selected || "text") + "*";
         cursorOffset = selected ? replacement.length : 1;
+        selectLength = selected ? 0 : 4;
         break;
       case "h2":
         replacement = "\n## " + (selected || "Heading") + "\n";
-        cursorOffset = replacement.length;
+        cursorOffset = selected ? replacement.length : 4;
+        selectLength = selected ? 0 : 7;
         break;
       case "link":
         replacement = "[" + (selected || "text") + "](https://)";
@@ -1535,7 +1582,8 @@
             })
             .join("\n") +
           "\n";
-        cursorOffset = replacement.length;
+        cursorOffset = selected ? replacement.length : 3;
+        selectLength = selected ? 0 : 4;
         break;
       case "quote":
         replacement =
@@ -1546,16 +1594,77 @@
         replacement = selected.includes("\n")
           ? "\n```\n" + selected + "\n```\n"
           : "`" + (selected || "code") + "`";
-        cursorOffset = replacement.length;
+        cursorOffset = selected ? replacement.length : 1;
+        selectLength = selected ? 0 : 4;
         break;
       default:
         return;
     }
     textarea.setRangeText(replacement, start, end, "end");
     textarea.focus();
-    textarea.setSelectionRange(start + cursorOffset, start + cursorOffset);
+    textarea.setSelectionRange(
+      start + cursorOffset,
+      start + cursorOffset + selectLength,
+    );
+    formDirty = true;
+    updateEditorLangButtons();
     updatePreview();
     saveDraft();
+  }
+
+  function addInlineImage(file) {
+    if (!file || !/^image\//.test(file.type || "")) return false;
+    if (file.size > 5 * 1024 * 1024) {
+      setFormStatus("err", escapeHtml(t("image_too_big")));
+      return false;
+    }
+    var ext = (file.name.split(".").pop() || "").toLowerCase();
+    if (!/^(png|jpg|jpeg|webp|gif|svg)$/.test(ext)) {
+      ext = (file.type.split("/")[1] || "png").replace("jpeg", "jpg");
+      ext = ext.replace("svg+xml", "svg");
+    }
+    if (ext === "jpeg") ext = "jpg";
+    var unique =
+      Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    var path = "assets/images/blog/inline-" + unique + "." + ext;
+    var alt =
+      file.name
+        .replace(/\.[^.]+$/, "")
+        .replace(/[\[\]]/g, "")
+        .trim() || "photo";
+    pendingInlineImages.push({
+      path: path,
+      file: file,
+      ext: ext,
+      name: file.name,
+      objectUrl: URL.createObjectURL(file),
+    });
+    var textarea = $("f-body-" + activeEditorLang);
+    var start = textarea.selectionStart || textarea.value.length;
+    var end = textarea.selectionEnd || start;
+    var markdown = "\n![" + alt + "](" + path + ")\n";
+    textarea.setRangeText(markdown, start, end, "end");
+    textarea.focus();
+    formDirty = true;
+    updateEditorLangButtons();
+    updatePreview();
+    saveDraft();
+    setFormStatus("ok", escapeHtml(t("image_inserted")));
+    return true;
+  }
+
+  function inlinePathsInPost(post) {
+    var found = {};
+    ["ua", "en", "de"].forEach(function (code) {
+      var matches =
+        (post.body[code] || "").match(
+          /assets\/images\/blog\/inline-[a-z0-9]+\.[a-z]+/g,
+        ) || [];
+      matches.forEach(function (path) {
+        found[path] = true;
+      });
+    });
+    return Object.keys(found);
   }
 
   function describeError(err) {
@@ -1571,6 +1680,19 @@
       return "404 — repository or file not found, or the token has no access to DenyTeam.";
     }
     return (err && err.message) || String(err);
+  }
+
+  function readInlineImages() {
+    return Promise.all(
+      pendingInlineImages.map(function (inline) {
+        return inline.file.arrayBuffer().then(function (buffer) {
+          return {
+            path: inline.path,
+            base64: base64EncodeBytes(new Uint8Array(buffer)),
+          };
+        });
+      }),
+    );
   }
 
   function readPendingImage() {
@@ -1646,17 +1768,53 @@
     publishBtn.disabled = true;
     setFormStatus("", escapeHtml(t("publishing")));
 
-    readPendingImage()
-      .then(function (imageFile) {
-        return publishPost(window.fetch.bind(window), token, post, imageFile, function (step) {
-          setFormStatus(
-            "",
-            escapeHtml(step === "cover" ? t("uploading_cover") : t("publishing_post")),
-          );
-        });
+    // Inline photos from a restored draft have no file attached anymore:
+    // they must either already exist in the repo or be re-inserted.
+    var attached = {};
+    pendingInlineImages.forEach(function (inline) {
+      attached[inline.path] = true;
+    });
+    var unattached = inlinePathsInPost(post).filter(function (path) {
+      return !attached[path];
+    });
+
+    Promise.all(
+      unattached.map(function (path) {
+        return getFileSha(window.fetch.bind(window), token, path);
+      }),
+    )
+      .then(function (shas) {
+        if (shas.some(function (sha) { return !sha; })) {
+          var err = new Error(t("inline_image_missing"));
+          err.code = "INLINE_IMAGE_MISSING";
+          throw err;
+        }
+        return Promise.all([readPendingImage(), readInlineImages()]);
+      })
+      .then(function (files) {
+        return publishPost(
+          window.fetch.bind(window),
+          token,
+          post,
+          files[0],
+          function (step) {
+            setFormStatus(
+              "",
+              escapeHtml(
+                step === "cover"
+                  ? t("uploading_cover")
+                  : step === "inline"
+                    ? t("uploading_images")
+                    : t("publishing_post"),
+              ),
+            );
+          },
+          files[1],
+        );
       })
       .then(function (result) {
         formDirty = false;
+        pendingInlineImages = [];
         clearDraft();
         $("draft-status").textContent = "";
         postsLoaded = false;
@@ -1688,6 +1846,10 @@
         }
       })
       .catch(function (err) {
+        if (err && err.code === "INLINE_IMAGE_MISSING") {
+          setFormStatus("err", escapeHtml(err.message));
+          return;
+        }
         if (err && (err.status === 401 || err.status === 403)) {
           saveDraft();
           clearAuth();
@@ -1928,7 +2090,44 @@
 
     document.querySelectorAll("[data-md]").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (btn.getAttribute("data-md") === "image") {
+          $("inline-image-file").click();
+          return;
+        }
         insertMarkdown(btn.getAttribute("data-md"));
+      });
+    });
+
+    $("inline-image-file").addEventListener("change", function (event) {
+      Array.prototype.forEach.call(event.target.files || [], addInlineImage);
+      event.target.value = "";
+    });
+
+    document.querySelectorAll("[data-body]").forEach(function (el) {
+      el.addEventListener("paste", function (event) {
+        var files = Array.prototype.filter.call(
+          (event.clipboardData && event.clipboardData.files) || [],
+          function (file) {
+            return /^image\//.test(file.type || "");
+          },
+        );
+        if (!files.length) return;
+        event.preventDefault();
+        files.forEach(addInlineImage);
+      });
+      el.addEventListener("dragover", function (event) {
+        event.preventDefault();
+      });
+      el.addEventListener("drop", function (event) {
+        var files = Array.prototype.filter.call(
+          (event.dataTransfer && event.dataTransfer.files) || [],
+          function (file) {
+            return /^image\//.test(file.type || "");
+          },
+        );
+        if (!files.length) return;
+        event.preventDefault();
+        files.forEach(addInlineImage);
       });
     });
 
