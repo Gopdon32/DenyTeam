@@ -9,6 +9,16 @@ let users = {};
 let activeUser = null;
 let userKey = "me";
 let activeFilter = "all";
+
+// Paths like "/assets/..." break on GitHub Pages project sites
+// (served from /DenyTeam/), so strip the leading slash.
+function normalizeAssetPath(path) {
+  if (!path) return "";
+  const value = String(path).trim();
+  if (/^(https?:)?\/\//i.test(value) || value.startsWith("data:")) return value;
+  return value.replace(/^\.?\//, "");
+}
+
 let activeSearch = "";
 const PAGE_SIZE = 6;
 let currentPage = 1;
@@ -107,7 +117,7 @@ function applyUserTheme() {
   const avatarEl = document.querySelector(".avatar");
   if (avatarEl) {
     if (activeUser.avatar) {
-      avatarEl.style.backgroundImage = `url('${activeUser.avatar}')`;
+      avatarEl.style.backgroundImage = `url('${normalizeAssetPath(activeUser.avatar)}')`;
       avatarEl.innerText = "";
     } else {
       avatarEl.style.backgroundImage = "none";
@@ -256,7 +266,7 @@ function renderPostGrid(
       return `
         <div class="card post-card" style="animation: fadeInUp 0.5s ease forwards; animation-delay: ${index * 0.05}s">
             ${project.featured ? '<div class="featured-badge">NEW</div>' : ""}
-            <div class="card-img" style="background-image: url('${project.image}')"></div>
+            <div class="card-img" style="background-image: url('${normalizeAssetPath(project.image)}')"></div>
             <div class="card-content">
                 <span class="post-date">${dateValue}</span>
                 <div class="tags">${project.tags
@@ -306,7 +316,7 @@ function showModal(post) {
   const modalDate = post.date ? String(post.date).split("T")[0] : "";
   content.innerHTML = `
       <div class="modal-card">
-        <div class="modal-header-img" style="background-image: url('${post.image}')"></div>
+        <div class="modal-header-img" style="background-image: url('${normalizeAssetPath(post.image)}')"></div>
         <div class="modal-body">
           <div class="modal-meta-bar">
             <span><i class="fa-regular fa-calendar"></i> ${modalDate}</span>
