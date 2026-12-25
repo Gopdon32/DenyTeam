@@ -57,6 +57,8 @@ async function init() {
 
     const params = new URLSearchParams(window.location.search);
     userKey = params.get("user") || "me";
+    // Games section removed from navigation; old links land on portfolio.
+    if (userKey === "games" || !users[userKey]) userKey = "me";
     activeUser = users[userKey] || users.me;
 
     applyUserTheme();
@@ -177,7 +179,6 @@ function render(filter = "all", isTag = false, searchTerm = "", page = 1) {
   [
     ["nav-me", "nav_portfolio"],
     ["nav-blog", "nav_blog"],
-    ["nav-games", "nav_games"],
   ].forEach(([id, key]) => {
     const el = document.getElementById(id);
     if (el) el.textContent = t[key] || el.textContent;
@@ -186,7 +187,6 @@ function render(filter = "all", isTag = false, searchTerm = "", page = 1) {
   [
     ["nav-me", "me"],
     ["nav-blog", "blog"],
-    ["nav-games", "games"],
   ].forEach(([id, key]) => {
     const el = document.getElementById(id);
     if (el) el.classList.toggle("active", userKey === key);
