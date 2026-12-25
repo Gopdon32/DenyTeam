@@ -204,9 +204,16 @@ function renderPostGrid(
   let data = [...posts].sort((a, b) => new Date(b.date) - new Date(a.date));
 
   if (filter !== "all") {
+    // The "layout" button covers every visual/layout category used in
+    // projects.json, not only the literal "layout" value — otherwise
+    // landing/component/website projects silently disappear.
+    const FILTER_GROUPS = {
+      layout: ["layout", "landing", "component", "website"],
+    };
+    const categories = FILTER_GROUPS[filter] || [filter];
     data = isTag
       ? data.filter(project => project.tags.includes(filter))
-      : data.filter(project => project.category === filter);
+      : data.filter(project => categories.includes(project.category));
   }
 
   if (searchTerm) {
