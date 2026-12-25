@@ -42,7 +42,7 @@
       token_label:
         "Fine-grained token (Contents: Read and write, тільки репозиторій DenyTeam)",
       token_check: "Перевірити доступ",
-      token_remember: "Запам'ятати токен у цьому браузері (localStorage)",
+      token_remember: "Запам'ятати на цьому пристрої (інакше — тільки до закриття вкладки)",
       token_help_title: "Як створити токен?",
       token_help_1:
         "GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.",
@@ -53,7 +53,7 @@
       token_help_4:
         "Токен надсилається тільки на api.github.com і ніде не зберігається на сайті.",
       token_help_link: "Відкрити створення токена на GitHub",
-      post_legend: "Стаття",
+      post_legend: "1 · Основне",
       title_label: "Заголовок",
       date_label: "Дата",
       tags_label: "Теги (через кому)",
@@ -62,7 +62,7 @@
       cover_note:
         "Файл закомітиться в assets/images/blog/ разом із постом. Максимум 5 МБ.",
       featured_label: "Позначити як featured (бейдж NEW)",
-      body_legend: "Текст статті (Markdown)",
+      body_legend: "4 · Текст статті (Markdown)",
       body_note:
         "EN/DE необов'язкові: якщо заповнені, у файл запишуться мовні блоки, і читач побачить текст своєю мовою.",
       publish: "Опублікувати в GitHub",
@@ -107,6 +107,29 @@
       words: "слів",
       chars: "символів",
       footer_text: "© 2026 DenyTeam. Зроблено з акцентом на якість.",
+      login: "Увійти",
+      logout: "Вийти",
+      auth_title: "Доступ автора",
+      auth_hint:
+        "Створення й редагування постів доступне тільки власнику репозиторію. Увійди своїм GitHub-токеном — після перевірки з'явиться кнопка «Новий пост» і форма публікації.",
+      auth_note:
+        "Пароль у коді статичного сайту був би видимий усім у репозиторії, тому авторизація — саме токеном власника: без нього опублікувати пост технічно неможливо.",
+      authorized_as: "Автор: {login}",
+      not_owner:
+        "Цей токен належить не власнику репозиторію ({login}). Доступ тільки для Gopdon32.",
+      session_expired:
+        "Сесія завершилась або GitHub відхилив токен. Увійди ще раз — чернетка збережена.",
+      cover_legend: "2 · Обкладинка",
+      excerpt_legend: "3 · Анонс",
+      excerpt_note:
+        "Короткий опис для картки й пошуку. Можна згенерувати з тексту.",
+      generate_excerpt: "Згенерувати з тексту",
+      remove_cover: "Прибрати обкладинку",
+      discard_draft: "Скинути чернетку",
+      draft_discarded: "Чернетку скинуто.",
+      date_future:
+        "Дата в майбутньому: запланованої публікації тут немає, пост з'явився б одразу. Постав сьогоднішню або ранішу дату.",
+      slug_preview: "Адреса статті: blog.html#/post/{slug}",
       error_prefix: "Помилка: ",
     },
     en: {
@@ -128,7 +151,7 @@
       token_label:
         "Fine-grained token (Contents: Read and write, DenyTeam repository only)",
       token_check: "Check access",
-      token_remember: "Remember the token in this browser (localStorage)",
+      token_remember: "Remember on this device (otherwise until the tab is closed)",
       token_help_title: "How to create a token?",
       token_help_1:
         "GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.",
@@ -139,7 +162,7 @@
       token_help_4:
         "The token is only sent to api.github.com and is never stored on the site.",
       token_help_link: "Open token creation on GitHub",
-      post_legend: "Article",
+      post_legend: "1 · Basics",
       title_label: "Title",
       date_label: "Date",
       tags_label: "Tags (comma separated)",
@@ -148,7 +171,7 @@
       cover_note:
         "The file will be committed to assets/images/blog/ together with the post. Max 5 MB.",
       featured_label: "Mark as featured (NEW badge)",
-      body_legend: "Article text (Markdown)",
+      body_legend: "4 · Article text (Markdown)",
       body_note:
         "EN/DE are optional: when filled in, language blocks are written to the file and readers see the text in their language.",
       publish: "Publish to GitHub",
@@ -193,6 +216,29 @@
       words: "words",
       chars: "characters",
       footer_text: "© 2026 DenyTeam. Built with focus on quality.",
+      login: "Log in",
+      logout: "Log out",
+      auth_title: "Author access",
+      auth_hint:
+        "Creating and editing posts is available only to the repository owner. Log in with your GitHub token — after verification the New post button and the publish form will appear.",
+      auth_note:
+        "A password in static site code would be visible to everyone in the repository, so authorization uses the owner's token: publishing is technically impossible without it.",
+      authorized_as: "Author: {login}",
+      not_owner:
+        "This token does not belong to the repository owner ({login}). Access is for Gopdon32 only.",
+      session_expired:
+        "The session ended or GitHub rejected the token. Log in again — your draft is saved.",
+      cover_legend: "2 · Cover",
+      excerpt_legend: "3 · Excerpt",
+      excerpt_note:
+        "Short description for the card and search. Can be generated from the text.",
+      generate_excerpt: "Generate from text",
+      remove_cover: "Remove cover",
+      discard_draft: "Discard draft",
+      draft_discarded: "Draft discarded.",
+      date_future:
+        "The date is in the future: there is no scheduled publishing here, the post would appear immediately. Use today or an earlier date.",
+      slug_preview: "Article address: blog.html#/post/{slug}",
       error_prefix: "Error: ",
     },
     de: {
@@ -214,7 +260,7 @@
       token_label:
         "Fine-grained Token (Contents: Read and write, nur Repository DenyTeam)",
       token_check: "Zugriff prüfen",
-      token_remember: "Token in diesem Browser merken (localStorage)",
+      token_remember: "Auf diesem Gerät merken (sonst nur bis zum Schließen des Tabs)",
       token_help_title: "Wie erstellt man ein Token?",
       token_help_1:
         "GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.",
@@ -225,7 +271,7 @@
       token_help_4:
         "Das Token wird nur an api.github.com gesendet und nie auf der Website gespeichert.",
       token_help_link: "Token-Erstellung auf GitHub öffnen",
-      post_legend: "Artikel",
+      post_legend: "1 · Grundlagen",
       title_label: "Titel",
       date_label: "Datum",
       tags_label: "Tags (durch Komma getrennt)",
@@ -234,7 +280,7 @@
       cover_note:
         "Die Datei wird zusammen mit dem Beitrag nach assets/images/blog/ committet. Max. 5 MB.",
       featured_label: "Als featured markieren (NEW-Badge)",
-      body_legend: "Artikeltext (Markdown)",
+      body_legend: "4 · Artikeltext (Markdown)",
       body_note:
         "EN/DE sind optional: Ausgefüllt werden Sprachblöcke in die Datei geschrieben, Leser sehen den Text in ihrer Sprache.",
       publish: "Auf GitHub veröffentlichen",
@@ -279,6 +325,29 @@
       words: "Wörter",
       chars: "Zeichen",
       footer_text: "© 2026 DenyTeam. Mit Fokus auf Qualität erstellt.",
+      login: "Anmelden",
+      logout: "Abmelden",
+      auth_title: "Autorenzugriff",
+      auth_hint:
+        "Beiträge erstellen und bearbeiten kann nur der Repository-Inhaber. Melde dich mit deinem GitHub-Token an — danach erscheinen die Schaltfläche „Neuer Beitrag“ und das Formular.",
+      auth_note:
+        "Ein Passwort im Code einer statischen Website wäre für alle im Repository sichtbar, deshalb erfolgt die Autorisierung über das Token des Inhabers: Ohne es ist Veröffentlichen technisch unmöglich.",
+      authorized_as: "Autor: {login}",
+      not_owner:
+        "Dieses Token gehört nicht dem Repository-Inhaber ({login}). Zugriff nur für Gopdon32.",
+      session_expired:
+        "Die Sitzung ist beendet oder GitHub hat das Token abgelehnt. Melde dich erneut an — der Entwurf ist gespeichert.",
+      cover_legend: "2 · Cover",
+      excerpt_legend: "3 · Auszug",
+      excerpt_note:
+        "Kurze Beschreibung für Karte und Suche. Kann aus dem Text generiert werden.",
+      generate_excerpt: "Aus Text generieren",
+      remove_cover: "Cover entfernen",
+      discard_draft: "Entwurf verwerfen",
+      draft_discarded: "Entwurf verworfen.",
+      date_future:
+        "Das Datum liegt in der Zukunft: Geplante Veröffentlichung gibt es hier nicht, der Beitrag erschiene sofort. Heute oder ein früheres Datum verwenden.",
+      slug_preview: "Artikeladresse: blog.html#/post/{slug}",
       error_prefix: "Fehler: ",
     },
   };
@@ -460,7 +529,45 @@
     return btoa(binary);
   }
 
-  function validatePost(post) {
+  function normalizeTags(tags) {
+    var seen = {};
+    var result = [];
+    (tags || []).forEach(function (tag) {
+      var clean = String(tag || "").trim().replace(/^#/, "");
+      var key = clean.toLowerCase();
+      if (!clean || seen[key]) return;
+      seen[key] = true;
+      result.push(clean);
+    });
+    return result;
+  }
+
+  function excerptFromMarkdown(md, maxLength) {
+    var limit = maxLength || 220;
+    var text = String(md || "")
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/^#{1,6}\s+/gm, "")
+      .replace(/[*_`>]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (text.length <= limit) return text;
+    var cut = text.slice(0, limit);
+    var lastSpace = cut.lastIndexOf(" ");
+    if (lastSpace > limit * 0.6) cut = cut.slice(0, lastSpace);
+    return cut.replace(/[\s,;:]+$/, "") + "…";
+  }
+
+  function isOwnerAuthorized(result) {
+    return Boolean(
+      result &&
+        result.canPush &&
+        String(result.login || "").toLowerCase() === GH.owner.toLowerCase(),
+    );
+  }
+
+  function validatePost(post, today) {
     var errors = [];
     if (!post.title || !post.title.trim()) errors.push("title_required");
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug || "")) {
@@ -468,6 +575,10 @@
     }
     if (!post.body || !post.body.ua || !post.body.ua.trim()) {
       errors.push("body_required");
+    }
+    var todayStr = today || new Date().toISOString().slice(0, 10);
+    if (post.date && String(post.date).slice(0, 10) > todayStr) {
+      errors.push("date_future");
     }
     return errors;
   }
@@ -659,6 +770,9 @@
     base64EncodeUtf8: base64EncodeUtf8,
     base64EncodeBytes: base64EncodeBytes,
     validatePost: validatePost,
+    normalizeTags: normalizeTags,
+    excerptFromMarkdown: excerptFromMarkdown,
+    isOwnerAuthorized: isOwnerAuthorized,
     checkToken: checkToken,
     publishPost: publishPost,
     deletePost: deletePost,
@@ -685,6 +799,11 @@
   var activeBodyLang = "ua";
   var activeExcerptLang = "ua";
   var pendingImage = null; // {file, ext, name}
+  var auth = { token: "", login: "", verified: false };
+  var authChecking = false;
+  var pendingRoute = null;
+  var resumeEditor = false;
+  var formDirty = false;
 
   function $(id) {
     return document.getElementById(id);
@@ -716,6 +835,49 @@
       editorMode === "edit" ? t("save_changes") : t("publish");
     $("editor-title").textContent =
       editorMode === "edit" ? t("editor_edit") : t("editor_new");
+    updateAuthUI();
+  }
+
+  function updateAuthUI() {
+    var newBtn = $("new-post-btn");
+    var authBtn = $("auth-btn");
+    var logoutBtn = $("logout-btn");
+    var editBtn = $("post-edit");
+    if (newBtn) newBtn.hidden = !auth.verified;
+    if (authBtn) authBtn.hidden = auth.verified;
+    if (logoutBtn) logoutBtn.hidden = !auth.verified;
+    if (editBtn) editBtn.hidden = !auth.verified;
+    var label = $("session-label");
+    if (label) {
+      label.textContent = auth.verified
+        ? t("authorized_as", { login: auth.login })
+        : "";
+    }
+  }
+
+  function setAuth(token, login) {
+    auth = { token: token, login: login, verified: true };
+    updateAuthUI();
+  }
+
+  function clearAuth() {
+    auth = { token: "", login: "", verified: false };
+    try {
+      sessionStorage.removeItem("denyteam-gh-token-session");
+      localStorage.removeItem("denyteam-gh-token");
+    } catch (e) {}
+    updateAuthUI();
+  }
+
+  function requireAuth(routeHash) {
+    pendingRoute = routeHash || "#/new";
+    if (window.location.hash !== "#/login") {
+      window.location.hash = "#/login";
+    } else {
+      showView("auth");
+    }
+    var input = $("auth-token");
+    if (input) setTimeout(function () { input.focus(); }, 50);
   }
 
   function localizedDesc(post) {
@@ -790,6 +952,14 @@
         "</button>";
     });
     $("blog-tags").innerHTML = html;
+    var datalist = $("existing-tags");
+    if (datalist) {
+      datalist.innerHTML = tags
+        .map(function (tag) {
+          return '<option value="' + escapeHtml(tag) + '"></option>';
+        })
+        .join("");
+    }
     $("blog-tags")
       .querySelectorAll(".blog-tag-chip")
       .forEach(function (chip) {
@@ -935,12 +1105,7 @@
       title: $("f-title").value.trim(),
       slug: $("f-slug").value.trim(),
       date: $("f-date").value || new Date().toISOString().slice(0, 10),
-      tags: $("f-tags")
-        .value.split(",")
-        .map(function (tag) {
-          return tag.trim();
-        })
-        .filter(Boolean),
+      tags: normalizeTags($("f-tags").value.split(",")),
       image: $("f-image").value.trim(),
       excerpt: {
         ua: $("f-excerpt-ua").value.trim(),
@@ -972,8 +1137,18 @@
     $("f-featured").checked = Boolean(post.featured);
     pendingImage = null;
     $("f-image-file").value = "";
+    formDirty = false;
+    clearInvalid();
     updateCoverPreview();
     updatePreview();
+  }
+
+  function clearInvalid() {
+    document
+      .querySelectorAll("#post-form .invalid")
+      .forEach(function (el) {
+        el.classList.remove("invalid");
+      });
   }
 
   function resetEditor(mode) {
@@ -982,9 +1157,9 @@
     $("f-slug").readOnly = mode === "edit";
     $("delete-btn").hidden = mode !== "edit";
     setFormStatus("", "");
-    setFieldStatus("token-status", "", "");
     setFieldStatus("slug-status", "", "");
     $("draft-status").textContent = "";
+    $("discard-btn").hidden = mode !== "new";
     applyI18n();
   }
 
@@ -1008,13 +1183,11 @@
         tags: [],
       });
     }
-    loadRememberedToken();
   }
 
   function openEditPost(slug) {
     resetEditor("edit");
     currentSlug = slug;
-    loadRememberedToken();
     fillForm({ slug: slug, title: t("loading"), excerpt: {}, body: {}, tags: [] });
     loadPosts()
       .catch(function () {
@@ -1026,6 +1199,19 @@
       .then(function (text) {
         var parsed = parseFrontmatter(text);
         var meta = parsed.meta;
+        var editDraft = null;
+        try {
+          editDraft = JSON.parse(
+            localStorage.getItem("denyteam-blog-draft-edit-" + slug) || "null",
+          );
+        } catch (e) {
+          editDraft = null;
+        }
+        if (editDraft && editDraft.slug === slug && editDraft.body) {
+          fillForm(editDraft);
+          $("draft-status").textContent = t("draft_restored");
+          return;
+        }
         fillForm({
           title: meta.title || slug,
           slug: meta.slug || slug,
@@ -1046,10 +1232,115 @@
       });
   }
 
-  function loadRememberedToken() {
-    var saved = localStorage.getItem("denyteam-gh-token") || "";
-    if (saved && !$("f-token").value) $("f-token").value = saved;
-    $("f-remember-token").checked = Boolean(saved);
+  function verifyStoredAuth() {
+    var token = "";
+    try {
+      token =
+        sessionStorage.getItem("denyteam-gh-token-session") ||
+        localStorage.getItem("denyteam-gh-token") ||
+        "";
+    } catch (e) {
+      token = "";
+    }
+    if (!token) {
+      updateAuthUI();
+      return Promise.resolve(false);
+    }
+    authChecking = true;
+    return checkToken(window.fetch.bind(window), token)
+      .then(function (result) {
+        authChecking = false;
+        if (!isOwnerAuthorized(result)) {
+          clearAuth();
+          return false;
+        }
+        try {
+          sessionStorage.setItem("denyteam-gh-token-session", token);
+        } catch (e) {}
+        setAuth(token, result.login);
+        return true;
+      })
+      .catch(function () {
+        authChecking = false;
+        clearAuth();
+        return false;
+      });
+  }
+
+  function onLogin(event) {
+    event.preventDefault();
+    var token = $("auth-token").value.trim();
+    if (!token) {
+      setFieldStatus("auth-status", "err", t("token_required"));
+      $("auth-token").focus();
+      return;
+    }
+    var submit = $("auth-submit");
+    submit.disabled = true;
+    setFieldStatus("auth-status", "", t("checking"));
+    checkToken(window.fetch.bind(window), token)
+      .then(function (result) {
+        if (!result.canPush) {
+          setFieldStatus(
+            "auth-status",
+            "err",
+            t("token_no_push", { login: result.login }),
+          );
+          return;
+        }
+        if (!isOwnerAuthorized(result)) {
+          setFieldStatus(
+            "auth-status",
+            "err",
+            t("not_owner", { login: result.login }),
+          );
+          return;
+        }
+        try {
+          sessionStorage.setItem("denyteam-gh-token-session", token);
+          if ($("auth-remember").checked) {
+            localStorage.setItem("denyteam-gh-token", token);
+          } else {
+            localStorage.removeItem("denyteam-gh-token");
+          }
+        } catch (e) {}
+        $("auth-token").value = "";
+        setFieldStatus("auth-status", "", "");
+        setAuth(token, result.login);
+        var target = pendingRoute || "#/new";
+        pendingRoute = null;
+        if (resumeEditor && target.indexOf("#/") === 0) {
+          resumeEditor = false;
+          showView("editor");
+          if (window.location.hash !== target) {
+            history.replaceState(null, "", target);
+          }
+          return;
+        }
+        if (window.location.hash === target) route();
+        else window.location.hash = target;
+      })
+      .catch(function (err) {
+        setFieldStatus(
+          "auth-status",
+          "err",
+          t("error_prefix") + describeError(err),
+        );
+      })
+      .then(function () {
+        submit.disabled = false;
+      });
+  }
+
+  function onLogout() {
+    clearAuth();
+    pendingRoute = null;
+    resumeEditor = false;
+    if (/^#\/(new|edit\/|login)/.test(window.location.hash)) {
+      window.location.hash = "#/";
+    } else {
+      updateAuthUI();
+    }
   }
 
   function setFieldStatus(id, kind, text) {
@@ -1084,6 +1375,8 @@
       preview.hidden = true;
       preview.removeAttribute("src");
     }
+    var removeBtn = $("cover-remove");
+    if (removeBtn) removeBtn.hidden = !src;
   }
 
   var previewTimer = null;
@@ -1099,6 +1392,9 @@
       var desc =
         post.excerpt[previewLang] || post.excerpt.ua || post.excerpt.en || "";
       $("preview-lang").textContent = previewLang.toUpperCase();
+      $("slug-preview").textContent = post.slug
+        ? t("slug_preview", { slug: post.slug })
+        : "";
       $("preview-title").textContent = post.title || "—";
       $("preview-desc").textContent = desc;
       $("preview-date").textContent = formatDate(post.date);
@@ -1117,11 +1413,26 @@
     }, 120);
   }
 
+  function draftKey() {
+    return editorMode === "edit"
+      ? "denyteam-blog-draft-edit-" + $("f-slug").value.trim()
+      : "denyteam-blog-draft";
+  }
+
+  function clearDraft() {
+    try {
+      localStorage.removeItem(draftKey());
+    } catch (e) {}
+  }
+
   function saveDraft() {
-    if (editorMode !== "new") return;
     var post = collectForm();
     if (!post.title && !post.body.ua.trim()) return;
-    localStorage.setItem("denyteam-blog-draft", JSON.stringify(post));
+    try {
+      localStorage.setItem(draftKey(), JSON.stringify(post));
+    } catch (e) {
+      return;
+    }
     $("draft-status").textContent =
       t("draft_saved") +
       " · " +
@@ -1219,16 +1530,33 @@
 
   function onPublish(event) {
     event.preventDefault();
-    var token = $("f-token").value.trim();
-    var post = collectForm();
-
-    if (!token) {
-      setFormStatus("err", escapeHtml(t("token_required")));
-      $("f-token").focus();
+    if (!auth.verified) {
+      resumeEditor = true;
+      requireAuth(window.location.hash || "#/new");
       return;
     }
+    var token = auth.token;
+    var post = collectForm();
+    // Reflect normalized tags back into the field.
+    $("f-tags").value = post.tags.join(", ");
+
     var errors = validatePost(post);
+    clearInvalid();
     if (errors.length) {
+      var fieldByError = {
+        title_required: "f-title",
+        slug_invalid: "f-slug",
+        body_required: "f-body-ua",
+        date_future: "f-date",
+      };
+      var firstInvalid = null;
+      errors.forEach(function (key) {
+        var el = $(fieldByError[key]);
+        if (el) {
+          el.classList.add("invalid");
+          if (!firstInvalid) firstInvalid = el;
+        }
+      });
       setFormStatus(
         "err",
         errors
@@ -1237,6 +1565,7 @@
           })
           .join("<br>"),
       );
+      if (firstInvalid) firstInvalid.focus();
       return;
     }
 
@@ -1254,13 +1583,9 @@
         });
       })
       .then(function (result) {
-        if ($("f-remember-token").checked) {
-          localStorage.setItem("denyteam-gh-token", token);
-        }
-        if (editorMode === "new") {
-          localStorage.removeItem("denyteam-blog-draft");
-          $("draft-status").textContent = "";
-        }
+        formDirty = false;
+        clearDraft();
+        $("draft-status").textContent = "";
         postsLoaded = false;
         var html =
           "<strong>" +
@@ -1290,6 +1615,14 @@
         }
       })
       .catch(function (err) {
+        if (err && (err.status === 401 || err.status === 403)) {
+          saveDraft();
+          clearAuth();
+          resumeEditor = true;
+          requireAuth(window.location.hash || "#/new");
+          setFieldStatus("auth-status", "err", t("session_expired"));
+          return;
+        }
         setFormStatus("err", escapeHtml(t("error_prefix") + describeError(err)));
       })
       .then(function () {
@@ -1298,18 +1631,21 @@
   }
 
   function onDelete() {
-    var token = $("f-token").value.trim();
-    var slug = $("f-slug").value.trim();
-    if (!token) {
-      setFormStatus("err", escapeHtml(t("token_required")));
+    if (!auth.verified) {
+      resumeEditor = true;
+      requireAuth(window.location.hash || "#/new");
       return;
     }
+    var token = auth.token;
+    var slug = $("f-slug").value.trim();
     if (!window.confirm(t("delete_confirm"))) return;
     var btn = $("delete-btn");
     btn.disabled = true;
     deletePost(window.fetch.bind(window), token, slug)
       .then(function () {
         postsLoaded = false;
+        formDirty = false;
+        clearDraft();
         setFormStatus("ok", escapeHtml(t("deleted")));
         setTimeout(function () {
           window.location.hash = "#/";
@@ -1329,13 +1665,17 @@
     $("view-list").hidden = name !== "list";
     $("view-post").hidden = name !== "post";
     $("view-editor").hidden = name !== "editor";
+    $("view-auth").hidden = name !== "auth";
     if (name !== "post") {
       document.title =
         name === "editor"
           ? t(editorMode === "edit" ? "editor_edit" : "editor_new") +
             " — DenyTeam Blog"
-          : "Блог — Denys Salamakhin | DenyTeam";
+          : name === "auth"
+            ? t("auth_title") + " — DenyTeam Blog"
+            : "Блог — Denys Salamakhin | DenyTeam";
     }
+    updateAuthUI();
   }
 
   function route() {
@@ -1346,13 +1686,40 @@
       showView("post");
       renderPost(decodeURIComponent(postMatch[1]));
     } else if (editMatch) {
+      if (!auth.verified) {
+        pendingRoute = hash;
+        showView("auth");
+        if (authChecking) {
+          setFieldStatus("auth-status", "", t("checking"));
+        }
+        return;
+      }
       showView("editor");
       openEditPost(decodeURIComponent(editMatch[1]));
       window.scrollTo(0, 0);
     } else if (hash === "#/new") {
+      if (!auth.verified) {
+        pendingRoute = hash;
+        showView("auth");
+        if (authChecking) {
+          setFieldStatus("auth-status", "", t("checking"));
+        }
+        return;
+      }
       showView("editor");
       openNewPost();
       window.scrollTo(0, 0);
+    } else if (hash === "#/login") {
+      if (auth.verified) {
+        window.location.hash = pendingRoute || "#/new";
+        pendingRoute = null;
+        return;
+      }
+      if (!pendingRoute) pendingRoute = "#/new";
+      showView("auth");
+      window.scrollTo(0, 0);
+      var input = $("auth-token");
+      if (input) setTimeout(function () { input.focus(); }, 50);
     } else {
       showView("list");
       loadPosts()
@@ -1405,11 +1772,18 @@
     $("f-slug").addEventListener("input", function () {
       slugTouched = true;
       setFieldStatus("slug-status", "", "");
+      updatePreview();
+      saveDraft();
+    });
+
+    $("f-tags").addEventListener("blur", function () {
+      $("f-tags").value = normalizeTags($("f-tags").value.split(",")).join(", ");
+      updatePreview();
       saveDraft();
     });
 
     $("f-slug").addEventListener("blur", function () {
-      var token = $("f-token").value.trim();
+      var token = auth.verified ? auth.token : "";
       var slug = $("f-slug").value.trim();
       if (!token || !slug || editorMode !== "new") return;
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
@@ -1514,48 +1888,58 @@
       updateCoverPreview();
     });
 
-    $("f-remember-token").addEventListener("change", function (event) {
-      if (event.target.checked && $("f-token").value.trim()) {
-        localStorage.setItem("denyteam-gh-token", $("f-token").value.trim());
-      } else if (!event.target.checked) {
-        localStorage.removeItem("denyteam-gh-token");
+    $("auth-form").addEventListener("submit", onLogin);
+    $("logout-btn").addEventListener("click", onLogout);
+    document.querySelectorAll(".logout-btn").forEach(function (btn) {
+      btn.addEventListener("click", onLogout);
+    });
+
+    $("cover-remove").addEventListener("click", function () {
+      pendingImage = null;
+      $("f-image-file").value = "";
+      $("f-image").value = "";
+      updateCoverPreview();
+      updatePreview();
+      saveDraft();
+    });
+
+    $("excerpt-generate").addEventListener("click", function () {
+      var body =
+        $("f-body-" + activeExcerptLang).value.trim() ||
+        $("f-body-ua").value;
+      $("f-excerpt-" + activeExcerptLang).value =
+        excerptFromMarkdown(body);
+      updatePreview();
+      saveDraft();
+    });
+
+    $("discard-btn").addEventListener("click", function () {
+      clearDraft();
+      formDirty = false;
+      fillForm({
+        date: new Date().toISOString().slice(0, 10),
+        excerpt: {},
+        body: {},
+        tags: [],
+      });
+      slugTouched = false;
+      setFormStatus("ok", escapeHtml(t("draft_discarded")));
+      $("draft-status").textContent = "";
+    });
+
+    $("post-form").addEventListener("input", function (event) {
+      formDirty = true;
+      if (event.target.classList) event.target.classList.remove("invalid");
+    });
+
+    window.addEventListener("beforeunload", function (event) {
+      if (formDirty && !$("view-editor").hidden) {
+        event.preventDefault();
+        event.returnValue = "";
       }
     });
 
-    $("token-check").addEventListener("click", function () {
-      var token = $("f-token").value.trim();
-      if (!token) {
-        setFieldStatus("token-status", "err", t("token_required"));
-        return;
-      }
-      setFieldStatus("token-status", "", t("checking"));
-      checkToken(window.fetch.bind(window), token)
-        .then(function (result) {
-          if (result.canPush) {
-            setFieldStatus(
-              "token-status",
-              "ok",
-              t("token_ok", { login: result.login }),
-            );
-            if ($("f-remember-token").checked) {
-              localStorage.setItem("denyteam-gh-token", token);
-            }
-          } else {
-            setFieldStatus(
-              "token-status",
-              "err",
-              t("token_no_push", { login: result.login }),
-            );
-          }
-        })
-        .catch(function (err) {
-          setFieldStatus(
-            "token-status",
-            "err",
-            t("error_prefix") + describeError(err),
-          );
-        });
-    });
+    $("f-date").max = new Date().toISOString().slice(0, 10);
 
     $("post-form").addEventListener("submit", onPublish);
     $("delete-btn").addEventListener("click", onDelete);
@@ -1568,7 +1952,18 @@
         (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
     });
 
+    updateAuthUI();
     route();
+    verifyStoredAuth().then(function (ok) {
+      if (ok && pendingRoute) {
+        var target = pendingRoute;
+        pendingRoute = null;
+        if (window.location.hash === target) route();
+        else window.location.hash = target;
+      } else if (!ok && /^#\/(new|edit\/|login)/.test(window.location.hash)) {
+        route();
+      }
+    });
   }
 
   if (document.readyState === "loading") {
