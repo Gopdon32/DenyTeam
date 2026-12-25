@@ -36,6 +36,27 @@
     "themeClass": "default-mode",
     "posts": [
       {
+        "title": "duna-cx.cc — RSG-CX International",
+        "slug": "duna-cx",
+        "content_path": "content/portfolio/duna-cx.md",
+        "tags": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "PHP"
+        ],
+        "category": "website",
+        "image": "https://duna-cx.cc/assets/images/duna_cx.png",
+        "link": "https://duna-cx.cc/",
+        "desc": {
+          "ua": "Корпоративний сайт RSG-CX International: послуги, команда, проєкти та заявки трьома мовами, власна адмінпанель із ролями доступу.",
+          "en": "Corporate website for RSG-CX International: services, team, projects and enquiries in three languages, with a custom admin panel and role-based access.",
+          "de": "Unternehmenswebsite für RSG-CX International: Leistungen, Team, Projekte und Anfragen in drei Sprachen, mit eigenem Adminbereich und rollenbasiertem Zugriff."
+        },
+        "date": "2026-12-25",
+        "featured": true
+      },
+      {
         "title": "Digitalbank Landing Page",
         "slug": "digitalbank-landing",
         "content_path": "content/portfolio/digitalbank-landing.md",
