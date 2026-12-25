@@ -228,8 +228,8 @@
         </div>
       </section>
 
-      <!-- ===== Форма публікації ===== -->
-      <section id="view-editor" class="blog-view" hidden>
+      <!-- ===== Форма публікації: заголовок + текст, решта — автоматично або в «Додатково» ===== -->
+      <section id="view-editor" class="blog-view blog-editor-simple" hidden>
         <div class="blog-reader-actions">
           <a class="blog-back" href="#/">
             <i class="fa-solid fa-arrow-left"></i>
@@ -245,41 +245,127 @@
         </div>
 
         <h1 id="editor-title" class="blog-editor-title">Новий пост</h1>
-        <p class="blog-editor-hint" data-i18n="editor_hint">
-          Пост комітиться прямо в репозиторій GitHub
-          (content/blog/&lt;slug&gt;.md). Після коміту GitHub Actions сам
-          оновить індекс блогу, і стаття з'явиться на сайті за хвилину-дві.
-        </p>
 
-        <form id="post-form" class="blog-form" novalidate>
+        <form id="post-form" class="blog-form blog-form-simple" novalidate>
           <div class="blog-form-main">
+            <input
+              type="text"
+              id="f-title"
+              class="blog-input blog-title-input"
+              maxlength="160"
+              required
+              data-i18n-placeholder="title_label"
+              placeholder="Заголовок"
+              aria-label="Title"
+            />
 
-            <fieldset class="blog-fieldset">
-              <legend data-i18n="post_legend">Стаття</legend>
+            <div class="blog-lang-row">
+              <div
+                class="blog-lang-switch"
+                role="tablist"
+                aria-label="Post language"
+              >
+                <button
+                  type="button"
+                  class="blog-lang-btn active"
+                  data-editor-lang="ua"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  UA
+                </button>
+                <button
+                  type="button"
+                  class="blog-lang-btn"
+                  data-editor-lang="en"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  class="blog-lang-btn"
+                  data-editor-lang="de"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  DE
+                </button>
+              </div>
+              <span class="blog-lang-note" data-i18n="lang_note">
+                UA обов'язкова, EN/DE — за бажанням
+              </span>
+            </div>
 
-              <label class="blog-label" for="f-title">
-                <span data-i18n="title_label">Заголовок</span> *
-              </label>
-              <input
-                type="text"
-                id="f-title"
-                class="blog-input"
-                maxlength="160"
-                required
-              />
+            <div class="blog-toolbar" aria-label="Markdown toolbar">
+              <button type="button" data-md="bold" title="Bold">
+                <i class="fa-solid fa-bold"></i>
+              </button>
+              <button type="button" data-md="h2" title="Heading">
+                <i class="fa-solid fa-heading"></i>
+              </button>
+              <button type="button" data-md="link" title="Link">
+                <i class="fa-solid fa-link"></i>
+              </button>
+              <button type="button" data-md="image" title="Image">
+                <i class="fa-solid fa-image"></i>
+              </button>
+              <button type="button" data-md="list" title="List">
+                <i class="fa-solid fa-list-ul"></i>
+              </button>
+              <button type="button" data-md="code" title="Code">
+                <i class="fa-solid fa-code"></i>
+              </button>
+              <span id="body-stats" class="blog-body-stats"></span>
+            </div>
+
+            <textarea
+              id="f-body-ua"
+              class="blog-input blog-body-input"
+              rows="18"
+              data-body="ua"
+              spellcheck="true"
+              data-i18n-placeholder="body_placeholder"
+              placeholder="Текст статті (Markdown)…"
+            ></textarea>
+            <textarea
+              id="f-body-en"
+              class="blog-input blog-body-input"
+              rows="18"
+              data-body="en"
+              spellcheck="true"
+              placeholder="Article text (Markdown, optional)…"
+              hidden
+            ></textarea>
+            <textarea
+              id="f-body-de"
+              class="blog-input blog-body-input"
+              rows="18"
+              data-body="de"
+              spellcheck="true"
+              placeholder="Artikeltext (Markdown, optional)…"
+              hidden
+            ></textarea>
+
+            <details class="blog-advanced">
+              <summary>
+                <i class="fa-solid fa-sliders"></i>
+                <span data-i18n="advanced_settings">Додатково</span>
+                <span class="blog-advanced-note" data-i18n="advanced_note">
+                  slug, дата, теги, обкладинка, анонс — усе необов'язкове
+                </span>
+              </summary>
 
               <div class="blog-form-grid">
                 <div>
-                  <label class="blog-label" for="f-slug">
-                    Slug (URL) *
-                  </label>
+                  <label class="blog-label" for="f-slug">Slug (URL)</label>
                   <input
                     type="text"
                     id="f-slug"
                     class="blog-input"
                     pattern="[a-z0-9]+(-[a-z0-9]+)*"
                     spellcheck="false"
-                    required
                   />
                   <p id="slug-preview" class="blog-field-note"></p>
                   <p
@@ -308,16 +394,6 @@
                 autocomplete="off"
               />
               <datalist id="existing-tags"></datalist>
-              <label class="blog-checkbox">
-                <input type="checkbox" id="f-featured" />
-                <span data-i18n="featured_label"
-                  >Позначити як featured (бейдж NEW)</span
-                >
-              </label>
-            </fieldset>
-
-            <fieldset class="blog-fieldset">
-              <legend data-i18n="cover_legend">2 · Обкладинка</legend>
 
               <label class="blog-label" for="f-image">
                 <span data-i18n="cover_label"
@@ -352,20 +428,14 @@
                 <i class="fa-solid fa-xmark"></i>
                 <span data-i18n="remove_cover">Прибрати обкладинку</span>
               </button>
-              <p class="blog-field-note" data-i18n="cover_note">
-                Файл закомітиться в assets/images/blog/ разом із постом.
-                Максимум 5 МБ.
-              </p>
               <img id="cover-preview" class="blog-cover-preview" alt="" hidden />
 
-            </fieldset>
-
-            <fieldset class="blog-fieldset">
-              <legend data-i18n="excerpt_legend">3 · Анонс</legend>
               <div class="blog-excerpt-tools">
-                <span class="blog-field-note" data-i18n="excerpt_note">
-                  Короткий опис для картки й пошуку. Можна згенерувати з тексту.
-                </span>
+                <label class="blog-label" for="f-excerpt-ua">
+                  <span data-i18n="excerpt_label">
+                    Анонс (порожній — згенерується з тексту сам)
+                  </span>
+                </label>
                 <button
                   type="button"
                   id="excerpt-generate"
@@ -373,21 +443,6 @@
                 >
                   <i class="fa-solid fa-wand-magic-sparkles"></i>
                   <span data-i18n="generate_excerpt">Згенерувати з тексту</span>
-                </button>
-              </div>
-              <div class="blog-tabs" role="tablist" aria-label="Excerpt language">
-                <button
-                  type="button"
-                  class="blog-tab active"
-                  data-excerpt-tab="ua"
-                >
-                  Анонс UA
-                </button>
-                <button type="button" class="blog-tab" data-excerpt-tab="en">
-                  Excerpt EN
-                </button>
-                <button type="button" class="blog-tab" data-excerpt-tab="de">
-                  Auszug DE
                 </button>
               </div>
               <textarea
@@ -414,82 +469,33 @@
                 hidden
               ></textarea>
 
-            </fieldset>
-
-            <fieldset class="blog-fieldset">
-              <legend data-i18n="body_legend">Текст статті (Markdown)</legend>
-
-              <div class="blog-tabs" role="tablist" aria-label="Body language">
-                <button type="button" class="blog-tab active" data-body-tab="ua">
-                  Українська *
-                </button>
-                <button type="button" class="blog-tab" data-body-tab="en">
-                  English
-                </button>
-                <button type="button" class="blog-tab" data-body-tab="de">
-                  Deutsch
-                </button>
-              </div>
-
-              <div class="blog-toolbar" aria-label="Markdown toolbar">
-                <button type="button" data-md="bold" title="Bold">
-                  <i class="fa-solid fa-bold"></i>
-                </button>
-                <button type="button" data-md="italic" title="Italic">
-                  <i class="fa-solid fa-italic"></i>
-                </button>
-                <button type="button" data-md="h2" title="Heading">
-                  <i class="fa-solid fa-heading"></i>
-                </button>
-                <button type="button" data-md="link" title="Link">
-                  <i class="fa-solid fa-link"></i>
-                </button>
-                <button type="button" data-md="image" title="Image">
-                  <i class="fa-solid fa-image"></i>
-                </button>
-                <button type="button" data-md="list" title="List">
-                  <i class="fa-solid fa-list-ul"></i>
-                </button>
-                <button type="button" data-md="quote" title="Quote">
-                  <i class="fa-solid fa-quote-left"></i>
-                </button>
-                <button type="button" data-md="code" title="Code">
-                  <i class="fa-solid fa-code"></i>
-                </button>
-              </div>
-
-              <textarea
-                id="f-body-ua"
-                class="blog-input blog-body-input"
-                rows="18"
-                data-body="ua"
-                spellcheck="true"
-              ></textarea>
-              <textarea
-                id="f-body-en"
-                class="blog-input blog-body-input"
-                rows="18"
-                data-body="en"
-                spellcheck="true"
-                hidden
-              ></textarea>
-              <textarea
-                id="f-body-de"
-                class="blog-input blog-body-input"
-                rows="18"
-                data-body="de"
-                spellcheck="true"
-                hidden
-              ></textarea>
-
-              <p class="blog-field-note">
-                <span id="body-stats"></span>
-                <span data-i18n="body_note">
-                  EN/DE необов'язкові: якщо заповнені, у файл запишуться мовні
-                  блоки, і читач побачить текст своєю мовою.
+              <label class="blog-checkbox">
+                <input type="checkbox" id="f-featured" />
+                <span data-i18n="featured_label">
+                  Позначити як featured (бейдж NEW)
                 </span>
-              </p>
-            </fieldset>
+              </label>
+
+              <div class="blog-advanced-actions">
+                <button
+                  type="button"
+                  id="discard-btn"
+                  class="blog-btn blog-btn-ghost blog-btn-sm"
+                >
+                  <i class="fa-solid fa-eraser"></i>
+                  <span data-i18n="discard_draft">Скинути чернетку</span>
+                </button>
+                <button
+                  type="button"
+                  id="delete-btn"
+                  class="blog-btn blog-btn-danger blog-btn-sm"
+                  hidden
+                >
+                  <i class="fa-solid fa-trash"></i>
+                  <span data-i18n="delete_post">Видалити пост</span>
+                </button>
+              </div>
+            </details>
 
             <div id="form-status" class="blog-form-status" role="status"></div>
 
@@ -500,33 +506,27 @@
                 class="blog-btn blog-btn-primary"
               >
                 <i class="fa-solid fa-paper-plane"></i>
-                <span data-i18n="publish">Опублікувати в GitHub</span>
+                <span data-i18n="publish">Опублікувати</span>
               </button>
               <button
                 type="button"
-                id="delete-btn"
-                class="blog-btn blog-btn-danger"
-                hidden
-              >
-                <i class="fa-solid fa-trash"></i>
-                <span data-i18n="delete_post">Видалити пост</span>
-              </button>
-              <button
-                type="button"
-                id="discard-btn"
+                id="preview-toggle"
                 class="blog-btn blog-btn-ghost"
+                aria-expanded="false"
               >
-                <i class="fa-solid fa-eraser"></i>
-                <span data-i18n="discard_draft">Скинути чернетку</span>
+                <i class="fa-solid fa-eye"></i>
+                <span id="preview-toggle-label" data-i18n="preview">
+                  Попередній перегляд
+                </span>
               </button>
-              <a class="blog-btn blog-btn-ghost" href="#/" data-i18n="cancel"
-                >Скасувати</a
-              >
+              <a class="blog-btn blog-btn-ghost" href="#/" data-i18n="cancel">
+                Скасувати
+              </a>
               <span id="draft-status" class="blog-draft-status"></span>
             </div>
           </div>
 
-          <aside class="blog-preview-panel">
+          <aside id="preview-panel" class="blog-preview-panel" hidden>
             <div class="blog-preview-head">
               <span data-i18n="preview">Попередній перегляд</span>
               <span id="preview-lang" class="blog-preview-lang">UA</span>
