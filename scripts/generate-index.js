@@ -51,7 +51,7 @@ function sectionForCategory(category) {
 }
 
 function buildDesc(meta) {
-  const desc = { ua: "", en: "" };
+  const desc = { ua: "", en: "", de: "" };
 
   if (typeof meta.desc === "string") {
     desc.ua = meta.desc;
@@ -59,9 +59,12 @@ function buildDesc(meta) {
   if (meta.desc && typeof meta.desc === "object") {
     desc.ua = meta.desc.ua || desc.ua;
     desc.en = meta.desc.en || desc.en;
+    desc.de = meta.desc.de || desc.de;
   }
   desc.ua = desc.ua || meta.desc_ua || meta.excerpt_ua || meta.excerpt || "";
   desc.en = desc.en || meta.desc_en || "";
+  desc.de = desc.de || meta.desc_de || "";
+  if (!desc.de) delete desc.de;
 
   return desc;
 }
@@ -98,7 +101,12 @@ function generate() {
           .replace(/\\/g, "/"),
         tags: normalizeTags(meta.tags),
         category,
-        image: meta.image || "assets/images/blog-intro.webp",
+        // Decap's public_folder writes "/assets/..." — the leading slash
+        // breaks images on GitHub Pages project sites (/DenyTeam/).
+        image: String(meta.image || "assets/images/blog-intro.webp").replace(
+          /^\.?\//,
+          "",
+        ),
         link: meta.link || "#",
         desc: buildDesc(meta),
         date: meta.date || new Date().toISOString().slice(0, 10),
