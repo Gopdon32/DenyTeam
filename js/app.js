@@ -67,7 +67,7 @@ function setLanguage(lang) {
   if (!LANGS.includes(lang)) lang = "ua";
   currentLang = lang;
   localStorage.setItem("lang", currentLang);
-  document.documentElement.lang = currentLang;
+  document.documentElement.lang = currentLang === "ua" ? "uk" : currentLang;
   const langBtn = document.getElementById("lang-switch");
   if (langBtn) langBtn.textContent = currentLang.toUpperCase();
   currentPage = 1;
