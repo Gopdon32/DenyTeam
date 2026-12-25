@@ -74,9 +74,10 @@ collections:
     create: true
     format: "yaml-frontmatter"
     extension: "md"
-    slug: "{{slug}}"
+    slug: "{{fields.slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime" }
       - { label: "Tags", name: "tags", widget: "list" }
       - {
@@ -96,6 +97,19 @@ collections:
           label: "Description EN",
           name: "desc_en",
           widget: "text",
+          required: false,
+        }
+      - {
+          label: "Description DE",
+          name: "desc_de",
+          widget: "text",
+          required: false,
+        }
+      - {
+          label: "Featured",
+          name: "featured",
+          widget: "boolean",
+          default: false,
           required: false,
         }
       - { label: "Body", name: "body", widget: "markdown" }
