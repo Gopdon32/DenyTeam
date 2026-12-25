@@ -183,6 +183,15 @@ function render(filter = "all", isTag = false, searchTerm = "", page = 1) {
     if (el) el.textContent = t[key] || el.textContent;
   });
 
+  [
+    ["nav-me", "me"],
+    ["nav-blog", "blog"],
+    ["nav-games", "games"],
+  ].forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("active", userKey === key);
+  });
+
   if (activeUser.links) {
     document.getElementById("social-container").innerHTML = activeUser.links
       .map(
